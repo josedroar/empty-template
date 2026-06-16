@@ -1,106 +1,156 @@
-# New Nx Repository
+# Edinapp Ecosystem
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Monorepo Nx para la plataforma integral de gestión escolar **Edinapp**, diseñada para
+establecimientos educacionales en Chile. Arquitectura de micro frontends y microservicios,
+multi-tenant, con SSO centralizado.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+---
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-## Finish your Nx platform setup
+## Stack tecnológico
 
-🚀 [Finish setting up your workspace](https://cloud.nx.app/connect/NDTvqRWccz) to get faster builds with remote caching, distributed task execution, and self-healing CI. [Learn more about Nx Cloud](https://nx.dev/ci/intro/why-nx-cloud).
-## Generate a library
+| Capa | Tecnología |
+|------|-----------|
+| Monorepo | Nx 22.7.5 |
+| Frontends | Angular 21 (standalone, esbuild) |
+| APIs | NestJS 10 |
+| IA / Motores | Python 3.9 + FastAPI + uv |
+| UI components | PrimeNG 21 (tema Edinapp basado en Aura) |
+| Tests | Jest (TS) · pytest + ruff (Python) |
+| Linting | ESLint 9 · ruff |
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
-```
+---
 
-## Run tasks
-
-To build the library use:
-
-```sh
-npx nx build pkg1
-```
-
-To run any task with Nx use:
-
-```sh
-npx nx <target> <project-name>
-```
-
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
+## Estructura del monorepo
 
 ```
-npx nx release
+edinapp-ecosystem/
+├── apps/
+│   ├── collabs/
+│   │   ├── collabs-web/         → Angular 21 — Edinapp Collabs (RRHH)
+│   │   └── collabs-api/         → NestJS  — API microservice
+│   ├── sync/
+│   │   ├── sync-web/            → Angular 21 — Edinapp Sync (Mineduc/SIGE)
+│   │   ├── sync-api/            → NestJS  — API microservice
+│   │   └── sync-ai/             → FastAPI (port 8001) — PDF/IA (fase 2)
+│   ├── schedule/
+│   │   ├── schedule-web/        → Angular 21 — Edinapp Schedule (horarios)
+│   │   ├── schedule-api/        → NestJS  — API microservice
+│   │   └── schedule-engine/     → FastAPI (port 8002) — OR-Tools (fase 2)
+│   ├── classroom/
+│   │   ├── classroom-web/       → Angular 21 — Edinapp ClassRoom (libro digital)
+│   │   ├── classroom-api/       → NestJS  — API microservice
+│   │   └── classroom-ai/        → FastAPI (port 8003) — generación de contenido
+│   └── integra/
+│       ├── integra-web/         → Angular 21 — Edinapp Integra (PIE)
+│       └── integra-api/         → NestJS  — API microservice
+└── libs/
+    └── core/
+        ├── auth/                → Lib TS — SSO / JWT / RBAC (fase 2)
+        ├── tenant/              → Lib TS — contexto multi-tenant (fase 2)
+        ├── ui-kit/              → Lib Angular — componentes + tema PrimeNG Edinapp
+        └── shared-types/        → Lib TS — DTOs e interfaces cross-app
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+---
 
-[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Paleta de marca
 
-## Keep TypeScript project references up to date
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `--edinapp-navy`  | `#202050` | Primario — navy oscuro |
+| `--edinapp-red`   | `#F80000` | Peligro / alertas |
+| `--edinapp-yellow`| `#E0C818` | Advertencias |
+| `--edinapp-green` | `#00D828` | Éxito / confirmación |
+| `--edinapp-cyan`  | `#58D8F8` | Acento / modo oscuro |
 
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
+---
 
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+## Levantar proyectos
 
-```sh
-npx nx sync
+### Frontends Angular
+
+```bash
+nx serve collabs-web     # http://localhost:4200
+nx serve sync-web        # http://localhost:4200
+nx serve schedule-web    # http://localhost:4200
+nx serve classroom-web   # http://localhost:4200
+nx serve integra-web     # http://localhost:4200
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+### APIs NestJS
 
-```sh
-npx nx sync:check
+```bash
+nx serve collabs-api     # http://localhost:3000  → GET /health
+nx serve sync-api        # http://localhost:3000  → GET /health
+nx serve schedule-api    # http://localhost:3000  → GET /health
+nx serve classroom-api   # http://localhost:3000  → GET /health
+nx serve integra-api     # http://localhost:3000  → GET /health
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+### Motores / IA Python (FastAPI + uv)
 
-## Nx Cloud
+Instalar dependencias primero:
 
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
+```bash
+nx run sync-ai:install
+nx run schedule-engine:install
+nx run classroom-ai:install
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Luego servir:
 
-## Install Nx Console
+```bash
+nx run sync-ai:serve          # http://localhost:8001  → GET /health
+nx run schedule-engine:serve  # http://localhost:8002  → GET /health
+nx run classroom-ai:serve     # http://localhost:8003  → GET /health
+```
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+---
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Comandos Nx útiles
 
-## Useful links
+```bash
+# Ver todos los proyectos
+nx show projects
 
-Learn more:
+# Dependency graph
+nx graph
 
-- [Learn more about this workspace setup](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+# Lint de todo el workspace
+nx run-many --target=lint --all
 
-And join the Nx community:
+# Build de todo
+nx run-many --target=build --all
 
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+# Tests de todo
+nx run-many --target=test --all
+```
+
+---
+
+## Configuración de PrimeNG en una app Angular
+
+Importa el proveedor del tema desde la lib compartida:
+
+```typescript
+// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideEdInappTheme } from 'ui-kit';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter([]),
+    provideEdInappTheme(),
+  ],
+};
+```
+
+---
+
+## Requisitos previos
+
+- Node.js >= 20
+- npm >= 10
+- Python >= 3.9
+- uv >= 0.11 (`curl -LsSf https://astral.sh/uv/install.sh | sh`)

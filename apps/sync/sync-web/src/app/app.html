@@ -1,0 +1,40 @@
+<div class="app-shell">
+  <div class="app-shell__welcome">
+    <p class="app-shell__brand">edinapp ecosystem</p>
+    <h1 class="app-shell__title">{{ title }}</h1>
+    <p class="app-shell__subtitle">micro frontend scaffold — v1.0</p>
+
+    <div class="app-shell__buttons">
+      <div class="app-shell__button-row">
+        <p-button aria-label="Inicio">
+          <ng-template #icon>
+            <ng-icon name="lucideHome" size="16" />
+          </ng-template>
+        </p-button>
+        <p-button label="Perfil">
+          <ng-template #icon>
+            <ng-icon name="lucideUser" size="16" />
+          </ng-template>
+        </p-button>
+        <p-button label="Guardar" iconPos="right">
+          <ng-template #icon>
+            <ng-icon name="lucideCheck" size="16" />
+          </ng-template>
+        </p-button>
+      </div>
+      <div class="app-shell__button-row">
+        <p-button label="Buscar" iconPos="top">
+          <ng-template #icon>
+            <ng-icon name="lucideSearch" size="16" />
+          </ng-template>
+        </p-button>
+        <p-button label="Actualizar" iconPos="bottom">
+          <ng-template #icon>
+            <ng-icon name="lucideRefreshCw" size="16" />
+          </ng-template>
+        </p-button>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

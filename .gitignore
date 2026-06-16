@@ -40,10 +40,33 @@ Thumbs.db
 
 .nx/cache
 .nx/workspace-data
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-
-.claude/worktrees
-.claude/settings.local.json
 .nx/polygraph
 .nx/self-healing
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+.claude/worktrees
+.claude/settings.local.json
+.angular
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv*/
+venv/
+*.egg-info/
+*.egg
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+reports/
+coverage/
+
+# uv
+uv.lock
+.python-version
+
+# Jest / test outputs
+/test-results/
+/jest-results/

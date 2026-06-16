@@ -1,0 +1,20 @@
+:root {
+  --edinapp-navy: #202050;
+  --edinapp-red: #f80000;
+  --edinapp-yellow: #e0c818;
+  --edinapp-green: #00d828;
+  --edinapp-cyan: #58d8f8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,51 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: var(--edinapp-navy);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+
+  &__welcome {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  &__brand {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--edinapp-cyan);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+    color: #fff;
+  }
+
+  &__subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+  }
+
+  &__buttons {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: center;
+  }
+}

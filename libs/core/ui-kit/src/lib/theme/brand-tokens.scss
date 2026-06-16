@@ -1,0 +1,18 @@
+// Edinapp Brand Design Tokens
+// Import in your Angular app's styles.scss: @use 'ui-kit/brand-tokens' as *;
+
+:root {
+  // Brand palette
+  --edinapp-navy:  #202050;
+  --edinapp-red:   #f80000;
+  --edinapp-yellow:#e0c818;
+  --edinapp-green: #00d828;
+  --edinapp-cyan:  #58d8f8;
+
+  // Semantic aliases
+  --edinapp-primary:    var(--edinapp-navy);
+  --edinapp-accent:     var(--edinapp-cyan);
+  --edinapp-danger:     var(--edinapp-red);
+  --edinapp-success:    var(--edinapp-green);
+  --edinapp-warning:    var(--edinapp-yellow);
+}
